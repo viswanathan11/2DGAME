@@ -1,36 +1,86 @@
-using System.Security.Cryptography;
 using UnityEngine;
-using UnityEngine.Rendering.Universal;
 
+/// <summary>
+/// This class defines the behavior of the knight enemy, including its movement, attack, and health.
+/// </summary>
 public class enemyknight : MonoBehaviour
 {
+    /// <summary>
+    /// The speed at which the enemy patrols.
+    /// </summary>
     public float walkSpeed = 2f;
+
+    /// <summary>
+    /// The layer used to detect the ground for patrolling.
+    /// </summary>
     public LayerMask detectlayer;
+
     private bool facingLeft = true;
+
+    /// <summary>
+    /// A reference to the player's transform.
+    /// </summary>
     public Transform player;
+
     private bool playerinRange = false;
 
+    /// <summary>
+    /// The speed at which the enemy chases the player.
+    /// </summary>
     public float chaseSpeed = 4f;
+
+    /// <summary>
+    /// The point from which the enemy detects the ground.
+    /// </summary>
     public Transform detectPoint;
+
+    /// <summary>
+    /// The distance the enemy checks for ground.
+    /// </summary>
     public float distance = 2.5f;
+
+    /// <summary>
+    /// The range at which the enemy can attack the player.
+    /// </summary>
     public float attackRange = 2.5f;
+
+    /// <summary>
+    /// The animator component for the enemy.
+    /// </summary>
     public Animator animator;
+
+    /// <summary>
+    /// The point from which the enemy attacks.
+    /// </summary>
     public Transform attackPoint;
-    public float attackRadius=2f;
-     public LayerMask AttackLayer;
-     public int maxHealth=3;
 
-    
+    /// <summary>
+    /// The radius of the enemy's attack.
+    /// </summary>
+    public float attackRadius = 2f;
 
-    // Update is called once per frame run every single time
+    /// <summary>
+    /// The layer containing objects the enemy can attack.
+    /// </summary>
+    public LayerMask AttackLayer;
+
+    /// <summary>
+    /// The maximum health of the enemy.
+    /// </summary>
+    public int maxHealth = 3;
+
+    // Update is called once per frame
     void Update()
-    {if(maxHealth<=0){
-        Die();
-    }
-    if(player==null){
-        animator.SetBool("Playerdead",true);
-        return;
-    }
+    {
+        if (maxHealth <= 0)
+        {
+            Die();
+        }
+        if (player == null)
+        {
+            animator.SetBool("Playerdead", true);
+            return;
+        }
         if (Vector2.Distance(transform.position, player.position) <= attackRange)
         {
             playerinRange = true;
@@ -89,27 +139,43 @@ public class enemyknight : MonoBehaviour
             }
         }
     }
-    
-public void EnemyAttack(){
-    Collider2D collInfo = Physics2D.OverlapCircle(attackPoint.position,attackRadius,AttackLayer);//it will return the collider of the object that is in the range of the attack point
-    if(collInfo){
-    if(collInfo.GetComponent<player>()!=null){
-        collInfo.GetComponent<player>().PlayerTakeDamage(1);
-    }
-    }
- }
-public void EnemyTakeDamage(int damage){
-    if(maxHealth<=0){
-        return;//whatever line after it will not be executed
-    }
-    maxHealth-=damage;
 
-}
-public void Die(){
-    Debug.Log("Enemy died");
-    Destroy(this.gameObject);
+    /// <summary>
+    /// Triggers the enemy's attack, dealing damage to the player if in range.
+    /// </summary>
+    public void EnemyAttack()
+    {
+        Collider2D collInfo = Physics2D.OverlapCircle(attackPoint.position, attackRadius, AttackLayer);
+        if (collInfo)
+        {
+            if (collInfo.GetComponent<player>() != null)
+            {
+                collInfo.GetComponent<player>().PlayerTakeDamage(1);
+            }
+        }
+    }
 
-}
+    /// <summary>
+    /// Reduces the enemy's health by a specified amount.
+    /// </summary>
+    /// <param name="damage">The amount of damage to inflict.</param>
+    public void EnemyTakeDamage(int damage)
+    {
+        if (maxHealth <= 0)
+        {
+            return;
+        }
+        maxHealth -= damage;
+    }
+
+    /// <summary>
+    /// Destroys the enemy game object when its health reaches zero.
+    /// </summary>
+    public void Die()
+    {
+        Debug.Log("Enemy died");
+        Destroy(this.gameObject);
+    }
 
     private void OnDrawGizmosSelected()
     {
@@ -119,9 +185,10 @@ public void Die(){
         }
         Gizmos.color = Color.yellow;
         Gizmos.DrawRay(detectPoint.position, Vector2.down * distance);
-        if(attackPoint!=null){
-            Gizmos.color=Color.red;
-        Gizmos.DrawWireSphere(attackPoint.position,attackRadius);
+        if (attackPoint != null)
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(attackPoint.position, attackRadius);
         }
     }
 }
