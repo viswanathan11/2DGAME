@@ -1,19 +1,47 @@
 using UnityEngine;
 using UnityEngine.Audio;
-public class sound : MonoBehaviour
 
+/// <summary>
+/// This class manages the game's sound effects and background music.
+/// </summary>
+public class sound : MonoBehaviour
 {
+    /// <summary>
+    /// The audio source for the background music.
+    /// </summary>
     public AudioSource backgroundMusic;
+
+    /// <summary>
+    /// The audio source for the coin collection sound.
+    /// </summary>
     public AudioSource coinsound;
+
+    /// <summary>
+    /// The audio source for the sword attack sound.
+    /// </summary>
     public AudioSource sword;
-   public void Coinsound(){
-    coinsound.Play();
-   }
-    public void backgroundmusic(){
+
+    /// <summary>
+    /// Plays the coin collection sound.
+    /// </summary>
+    public void Coinsound()
+    {
+        coinsound.Play();
+    }
+
+    /// <summary>
+    /// Plays the background music.
+    /// </summary>
+    public void backgroundmusic()
+    {
         backgroundMusic.Play();
     }
-    public void Sword(){
+
+    /// <summary>
+    /// Plays the sword attack sound.
+    /// </summary>
+    public void Sword()
+    {
         sword.Play();
     }
-
 }
